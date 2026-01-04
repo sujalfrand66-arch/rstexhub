@@ -1,0 +1,862 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pro-blue: #1e40af;
+    --pro-gold: #f59e0b;
+    --pro-dark: #0f172a;
+    --pro-card: #1e293b;
+    --glass-effect: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --success: #10b981;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--pro-dark);
+    color: var(--text-main);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+.container-modern {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Preloader */
+.preloader-modern {
+    position: fixed;
+    inset: 0;
+    background: var(--pro-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease;
+}
+
+.preloader-inner {
+    text-align: center;
+}
+
+.preloader-icon i {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    color: var(--pro-gold);
+    margin-bottom: 1rem;
+}
+
+.preloader-text {
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2rem;
+}
+
+.preloader-bar {
+    width: min(250px, 60vw);
+    height: 4px;
+    background: var(--glass-effect);
+    margin: 0 auto;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.preloader-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pro-gold), var(--pro-blue));
+    width: 0;
+    border-radius: 2px;
+    animation: loadProgress 2s ease-in-out forwards;
+}
+
+@keyframes loadProgress {
+    to { width: 100%; }
+}
+
+/* Header */
+.header-modern {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(25px);
+    border-bottom: 1px solid var(--border-subtle);
+    z-index: 1000;
+    padding: clamp(0.8rem, 2vw, 1.2rem) 0;
+}
+
+.nav-modern {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 12px);
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(1.2rem, 4vw, 1.75rem);
+    font-weight: 600;
+}
+
+.brand-logo i {
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    color: var(--pro-gold);
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+}
+
+.nav-item {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pro-gold), var(--pro-blue));
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+    width: 100%;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: var(--text-main);
+}
+
+.nav-contact-modern {
+    display: flex;
+    gap: clamp(0.5rem, 2vw, 1rem);
+}
+
+.contact-btn-primary,
+.contact-btn-secondary {
+    padding: clamp(0.5rem, 2vw, 0.75rem) clamp(1rem, 3vw, 1.5rem);
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(0.75rem, 2.2vw, 0.9rem);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 1vw, 6px);
+}
+
+.contact-btn-primary {
+    background: var(--pro-gold);
+    color: var(--pro-dark);
+}
+
+.contact-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+}
+
+.contact-btn-secondary {
+    background: transparent;
+    color: var(--text-main);
+    border: 1.5px solid var(--border-subtle);
+}
+
+.contact-btn-secondary:hover {
+    border-color: var(--pro-gold);
+    color: var(--pro-gold);
+}
+
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+    width: clamp(20px, 6vw, 28px);
+    height: 3px;
+    background: var(--text-main);
+    transition: 0.3s;
+}
+
+/* Hero */
+.hero-masterpiece {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 120px;
+    padding-bottom: clamp(4rem, 10vh, 6rem);
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, 
+        var(--pro-dark) 0%, 
+        rgba(30, 64, 175, 0.3) 50%, 
+        var(--pro-dark) 100%);
+}
+
+.hero-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 5vw, 24px);
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    background: linear-gradient(135deg, var(--pro-gold), var(--pro-blue));
+    color: var(--pro-dark);
+    padding: clamp(0.4rem, 1.5vw, 0.75rem) clamp(1rem, 3vw, 1.75rem);
+    border-radius: 50px;
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+}
+
+.hero-title-master {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(2.2rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.hero-accent {
+    background: linear-gradient(135deg, var(--pro-gold), var(--pro-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-description {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--text-muted);
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+    max-width: 750px;
+    line-height: 1.6;
+}
+
+.hero-stats-modern {
+    display: flex;
+    gap: clamp(2rem, 6vw, 4.5rem);
+    margin-bottom: clamp(3rem, 8vw, 4.5rem);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.stat-modern {
+    text-align: center;
+    min-width: 120px;
+}
+
+.stat-value {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(2rem, 8vw, 3.8rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--pro-gold), var(--pro-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: clamp(0.25rem, 1vw, 0.5rem);
+}
+
+.stat-modern span {
+    color: var(--text-muted);
+    font-size: clamp(0.85rem, 2vw, 1.1rem);
+    font-weight: 500;
+}
+
+.hero-cta-modern {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(1rem, 3vw, 1.5rem);
+    width: 100%;
+}
+
+.cta-main-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 12px);
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(2rem, 5vw, 3rem);
+    background: linear-gradient(135deg, var(--success), #059669);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(1rem, 2.8vw, 1.2rem);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(16, 185, 129, 0.4);
+    transition: all 0.4s ease;
+    width: 100%;
+    justify-content: center;
+    max-width: 400px;
+}
+
+.cta-main-modern:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px rgba(16, 185, 129, 0.6);
+}
+
+.cta-calls-modern {
+    display: flex;
+    gap: clamp(1rem, 3vw, 1.5rem);
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.cta-call-modern {
+    flex: 1;
+    min-width: 160px;
+    padding: clamp(0.9rem, 2.5vw, 1.25rem) clamp(1.2rem, 4vw, 2rem);
+    background: var(--glass-effect);
+    color: var(--text-main);
+    text-decoration: none;
+    border: 2px solid var(--border-subtle);
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1.5vw, 8px);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(15px);
+    justify-content: center;
+}
+
+.cta-call-modern:hover {
+    border-color: var(--pro-gold);
+    color: var(--pro-gold);
+    transform: translateY(-2px);
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: clamp(2rem, 5vh, 3rem);
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    animation: bounceHint 2s infinite;
+}
+
+@keyframes bounceHint {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-12px); }
+    60% { transform: translateX(-50%) translateY(-6px); }
+}
+
+/* Services */
+.services-excellence {
+    padding: clamp(100px, 15vw, 160px) 0;
+    background: rgba(30, 41, 59, 0.3);
+}
+
+.section-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto clamp(3rem, 8vw, 6rem);
+}
+
+.section-heading {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(2rem, 5vw, 4.2rem);
+    font-weight: 700;
+    margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.accent-text {
+    background: linear-gradient(135deg, var(--pro-gold), var(--pro-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-intro p {
+    color: var(--text-muted);
+    font-size: clamp(1rem, 2.8vw, 1.3rem);
+}
+
+.services-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(320px, 45vw, 400px), 1fr));
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.service-modern {
+    background: var(--pro-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: clamp(3px, 0.8vw, 4px);
+    background: linear-gradient(90deg, var(--pro-gold), var(--pro-blue));
+}
+
+.featured-service::before {
+    height: clamp(4px, 1vw, 6px);
+    background: var(--pro-gold);
+}
+
+.service-modern:hover {
+    transform: translateY(-16px);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.service-visual {
+    width: clamp(70px, 12vw, 100px);
+    height: clamp(70px, 12vw, 100px);
+    background: linear-gradient(135deg, var(--pro-blue), var(--pro-gold));
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.service-visual i {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    color: white;
+}
+
+.service-content h3 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 600;
+    margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+    color: var(--text-main);
+    text-align: center;
+}
+
+.service-content p {
+    color: var(--text-muted);
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    text-align: center;
+}
+
+.service-features-modern {
+    list-style: none;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.service-features-modern li {
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: clamp(0.5rem, 1.5vw, 0.75rem);
+    font-size: clamp(0.85rem, 2.2vw, 1rem);
+}
+
+.service-action {
+    color: var(--pro-gold);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(0.85rem, 2.2vw, 1rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease;
+    justify-content: center;
+}
+
+.service-action:hover {
+    color: var(--pro-blue);
+}
+
+/* Trust Signals */
+.trust-signals-modern {
+    padding: clamp(100px, 15vw, 140px) 0;
+}
+
+.trust-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(280px, 45vw, 300px), 1fr));
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.trust-metric {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 2rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--pro-card);
+    border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+    transition: all 0.3s ease;
+}
+
+.trust-metric:hover {
+    transform: translateY(-8px);
+    border-color: var(--pro-gold);
+}
+
+.metric-icon {
+    width: clamp(65px, 12vw, 85px);
+    height: clamp(65px, 12vw, 85px);
+    background: linear-gradient(135deg, var(--pro-gold), var(--pro-blue));
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.metric-icon i {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: white;
+}
+
+.metric-details h3 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: clamp(0.25rem, 1vw, 0.5rem);
+}
+
+/* Final CTA */
+.final-cta {
+    padding: clamp(100px, 15vw, 160px) 0;
+    background: linear-gradient(135deg, var(--pro-blue), var(--pro-dark));
+}
+
+.cta-modern-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.cta-modern-content h2 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
+}
+
+.cta-modern-content p {
+    color: var(--text-muted);
+    font-size: clamp(1rem, 2.8vw, 1.4rem);
+    margin-bottom: clamp(2.5rem, 7vw, 4rem);
+}
+
+.cta-contacts-modern {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 2rem);
+}
+
+.contact-master {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 12px);
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(2.5rem, 6vw, 3.5rem);
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: clamp(1rem, 2.8vw, 1.3rem);
+    border: 2px solid rgba(16, 185, 129, 0.3);
+    border-radius: 16px;
+    transition: all 0.4s ease;
+    white-space: nowrap;
+}
+
+.contact-master:hover {
+    background: var(--success);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 25px 50px rgba(16, 185, 129, 0.4);
+}
+
+.call-contacts {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2rem);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.call-master {
+    padding: clamp(0.9rem, 2.5vw, 1.25rem) clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--glass-effect);
+    color: var(--text-main);
+    text-decoration: none;
+    border: 2px solid var(--border-subtle);
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1.5vw, 8px);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(20px);
+    white-space: nowrap;
+}
+
+.call-master:hover {
+    border-color: var(--pro-gold);
+    color: var(--pro-gold);
+}
+
+/* Footer */
+.footer-modern {
+    background: var(--pro-dark);
+    border-top: 1px solid var(--border-subtle);
+    padding: clamp(3rem, 8vw, 5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(2rem, 5vw, 4rem);
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.footer-logo-modern {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2.5vw, 14px);
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+    font-weight: 600;
+    margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.footer-logo-modern i {
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    color: var(--pro-gold);
+}
+
+.footer-brand p {
+    color: var(--text-muted);
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+}
+
+.footer-contacts-modern {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.contact-section h4,
+.whatsapp-section h4 {
+    font-family: 'Clash Display', sans-serif;
+    font-weight: 600;
+    margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--text-main);
+    font-size: clamp(1rem, 2.8vw, 1.2rem);
+}
+
+.contact-link-modern {
+    color: var(--pro-gold);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    display: block;
+    margin-bottom: clamp(0.75rem, 2vw, 1rem);
+    transition: color 0.3s ease;
+}
+
+.contact-link-modern:hover {
+    color: var(--pro-blue);
+}
+
+.whatsapp-master {
+    color: var(--success);
+    font-weight: 700;
+    font-size: clamp(1.1rem, 3vw, 1.3rem);
+}
+
+.footer-end {
+    padding-top: clamp(1.5rem, 4vw, 3rem);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    text-align: center;
+}
+
+.footer-end p {
+    color: var(--text-muted);
+    font-size: clamp(0.85rem, 2.2vw, 1rem);
+}
+
+.footer-certifications {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.footer-certifications i {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    color: var(--pro-gold);
+}
+
+/* Floating Contacts */
+.master-floating-contacts {
+    position: fixed;
+    bottom: clamp(20px, 4vw, 25px);
+    right: clamp(20px, 4vw, 25px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 2vw, 12px);
+    z-index: 1000;
+}
+
+.whatsapp-master-fab,
+.call-master-fab {
+    width: clamp(50px, 12vw, 65px);
+    height: clamp(50px, 12vw, 65px);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    text-decoration: none;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.whatsapp-master-fab {
+    background: var(--success);
+    order: -1;
+}
+
+.whatsapp-master-fab:hover {
+    transform: scale(1.15);
+    box-shadow: 0 20px 45px rgba(16, 185, 129, 0.5);
+}
+
+.call-master-fab {
+    background: var(--pro-gold);
+    font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+}
+
+.call-master-fab:hover {
+    transform: scale(1.15);
+    box-shadow: 0 20px 45px rgba(245, 158, 11, 0.5);
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .nav-list {
+        position: fixed;
+        left: -100%;
+        top: 100%;
+        flex-direction: column;
+        background: rgba(15, 23, 42, 0.98);
+        width: 100%;
+        padding: clamp(2rem, 8vw, 3rem) 0;
+        gap: clamp(1.5rem, 4vw, 2rem);
+        text-align: center;
+        transition: left 0.3s ease;
+    }
+    
+    .nav-list.active {
+        left: 0;
+    }
+    
+    .nav-contact-modern {
+        display: none;
+    }
+    
+    .services-showcase {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-stats-modern {
+        flex-direction: column;
+        gap: clamp(1.5rem, 5vw, 2.5rem);
+        align-items: center;
+    }
+    
+    .cta-calls-modern {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .call-contacts {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .footer-main {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: clamp(2rem, 6vw, 3rem);
+    }
+    
+    .footer-contacts-modern {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container-modern {
+        padding: 0 clamp(12px, 6vw, 18px);
+    }
+    
+    .hero-masterpiece {
+        padding-top: clamp(90px, 20vh, 120px);
+    }
+    
+    .cta-main-modern {
+        max-width: none;
+    }
+    
+    .master-floating-contacts {
+        bottom: clamp(15px, 5vw, 20px);
+        right: clamp(15px, 5vw, 20px);
+    }
+}
